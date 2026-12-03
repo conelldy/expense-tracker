@@ -1,9 +1,24 @@
 let transactions = [];
 
 
+const typeElement = document.getElementById('transType');
+const categoryElementIncomes = document.getElementById('transCategoryIncome');
+const categoryElementExpenses = document.getElementById('transCategoryExpense');
+typeElement.addEventListener('change', function(event){
+    const type = event.target.value;
+    if(type == 'income'){
+        categoryElementIncomes.style.display = 'block';
+        categoryElementExpenses.style.display = 'none';
+    } else if(type == 'expense') {
+        categoryElementExpenses.style.display = 'block';
+        categoryElementIncomes.style.display = 'none';
+    }
+})
+
+
 function addTransaction(){
     let category;
-    let type = document.getElementById('transType').value;
+    const type = document.getElementById('transType').value;
     if(type == 'income'){
         category = document.getElementById('transCategoryIncome').value;
     } else if(type == 'expense') {
@@ -64,12 +79,13 @@ function renderTransaction(transactionItem){
     box.append(date);
     newElem.append(box);
 
-    const amount = document.createElement('h3');
+    const amount = document.createElement('h2');
     amount.textContent = transactionItem.amount + ' $';
+    amount.classList.add('amountOfTransaction');
     newElem.append(amount);
-    if(Type == 'expense'){
+    if(transactionItem.type == 'expense'){
         expenses.append(newElem);
-    } else if(Type == 'income'){
+    } else if(transactionItem.type == 'income'){
         incoming.append(newElem);
     }
 }

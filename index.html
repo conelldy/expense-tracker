@@ -9,7 +9,7 @@
 </head>
 <body>
     <header class="header">
-        <div class="content row between">
+        <div class="headBox content row between">
             <ul class="balance row">
                 <li>Balance: </li>
                 <li id="balance">0.00</li>
@@ -24,50 +24,51 @@
     </header>
     <main>
         <div class="content">
-            <h1 class="center">Your finance list</h1>
+            <h1 class="center title">Your finance list</h1>
             <div class="addingTransaction column">
-                <h2 class="center">Add new transaction</h2>
-                <div class="addingForm column">
-                    <div class="paramOfTransaction row center ">
-                        <h4>Title of transaction: </h4>
-                        <input type="text" placeholder="Title" id="transTitle">
+                <h2 class="transactionTitle">Add new transaction</h2>
+                <div class="addingForm row between">
+                    <div class="paramOfTransaction column center ">
+                        <h4>Title: </h4>
+                        <input type="text" placeholder="Title" id="transTitle" class="input">
                     </div>
-                    <div class="paramOfTransaction row center">
-                        <h4>Type of transaction: </h4>
-                        <select id="transType">
+                    <div class="paramOfTransaction column center">
+                        <h4>Type: </h4>
+                        <select id="transType" class="input">
                             <option value="basic" disabled selected>Select type</option>
                             <option value="income">Incomes</option>
                             <option value="expense">Expenses</option>
                         </select>
                     </div>
-                    <div class="paramOfTransaction row center">
-                        <h4>Category of transaction: </h4>
-                        <select id="transCategoryIncome">
-                            <option value="basic" disabled selected>For incomes</option>
-                            <option value="business">Business</option>
-                            <option value="salary">Salary</option>
-                            <option value="investments">Investments</option>
-                            <option value="gift">Gift</option>
-                        </select>
-                        <select id="transCategoryExpense">
-                            <option value="basic" disabled selected>For expenses</option>
-                            <option value="food">Food</option>
-                            <option value="clothes">Clothes</option>
-                            <option value="investments">Investments</option>
-                            <option value="gift">Gift</option>
-                        </select>
+                    <div class="paramOfTransaction column center">
+                        <h4>Category: </h4>
+                        <div class="row">
+                            <select id="transCategoryIncome" class="input">
+                                <option value="basic" disabled selected>For incomes</option>
+                                <option value="business">Business</option>
+                                <option value="salary">Salary</option>
+                                <option value="investments">Investments</option>
+                                <option value="gift">Gift</option>
+                            </select>
+                            <select id="transCategoryExpense" class="input">
+                                <option value="basic" disabled selected>For expenses</option>
+                                <option value="food">Food</option>
+                                <option value="clothes">Clothes</option>
+                                <option value="investments">Investments</option>
+                                <option value="gift">Gift</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="paramOfTransaction row center">
-                        <h4>Date of transaction: </h4>
-                        <input type="date" id="transDate">
+                    <div class="paramOfTransaction column center">
+                        <h4>Date: </h4>
+                        <input type="date" id="transDate" class="input">
                     </div>
-                    <div class="paramOfTransaction row center">
-                        <h4>Amount of transaction: </h4>
-                        <input type="number" placeholder="Amount($)" id="transAmount">
-                        <h4>$</h4>
+                    <div class="paramOfTransaction column center">
+                        <h4>Amount: </h4>
+                        <input type="number" placeholder="Amount($)" id="transAmount" class="input">
                     </div>
                     <div class="buttonAddTransactionToList center paramOfTransaction">
-                        <button onclick="addTransaction()">Add transaction</button>
+                        <button onclick="addTransaction()" class="addingButton">Add transaction</button>
                     </div>
                 </div>
             </div>
@@ -77,19 +78,19 @@
                     <div class="dateCenter row around">
                         <div class="dateElem row center">
                             <h4>From:</h4>
-                            <input type="date">
+                            <input type="date" class="input">
                         </div>
                         <div class="dateElem row center">
                             <h4> to: </h4>
-                            <input type="date">
+                            <input type="date" class="input">
                         </div>
                     </div>
                     <div class="sorting row center">
                         <h4>Sort by:</h4>
-                        <select name="" id=""></select>
+                        <select name="" id="" class="input"></select>
                     </div>
                 </div>
-                <div class="operationLists center">
+                <div class="operationLists around">
                     <div class="incoming">
                         <h2>Incoming</h2>
                         <ul id="incomeList" class="transactionList"></ul>
